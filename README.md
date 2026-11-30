@@ -2,7 +2,7 @@
 
 Plugin de estadísticas para **Paper / Spigot 1.20+**. Rankings, hitos, dashboard web, API HTTP y bot de Discord — todo modular: activa solo lo que uses.
 
-**Versión actual:** 1.6.0 · [Descargar JAR](https://github.com/LosPerris/LosPerrisStatsAPI/releases/latest) · [Licencia MIT](LICENSE)
+**Versión actual:** 1.6.1 · [Descargar JAR](https://github.com/LosPerris/LosPerrisStatsAPI/releases/latest) · [Licencia MIT](LICENSE) · [Docs](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/es/GUIA.md)
 
 > ¿Quieres misiones, evolución, títulos, temporadas, eventos, hologramas, portales…?  
 > Eso va en el addon **[LosPerrisExtras](https://github.com/LosPerris/LosPerrisExtras)** (se integra en los mismos comandos `/lpa`).
@@ -56,7 +56,7 @@ En el juego: `/lpa help` · `/lpa modules`
 
 **Paper / Spigot 1.20+** stats plugin: leaderboards, milestones, web dashboard, HTTP API and Discord bot. Modular — turn on only what you need.
 
-**Current version:** 1.6.0 · [Download JAR](https://github.com/LosPerris/LosPerrisStatsAPI/releases/latest) · [MIT License](LICENSE)
+**Current version:** 1.6.1 · [Download JAR](https://github.com/LosPerris/LosPerrisStatsAPI/releases/latest) · [MIT License](LICENSE) · [Docs](https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs/en/GUIDE.md)
 
 Quests, rank evolution, titles, seasons, events, holograms, portals and more live in **[LosPerrisExtras](https://github.com/LosPerris/LosPerrisExtras)**.
 

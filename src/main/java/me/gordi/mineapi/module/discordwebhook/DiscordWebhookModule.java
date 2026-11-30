@@ -60,10 +60,10 @@ public final class DiscordWebhookModule extends AbstractModule {
         String rawTitle = config().getString("title", "¡Logro Desbloqueado!");
         new VariableValidator(log(), "settings/discord.yml → discord-webhook").check(VariableContext.DISCORD, "title", rawTitle);
         title = Template.compile(rawTitle, false);
-        if (!isUrlValid()) {
-            log().warning("Módulo discord activo pero webhook-url no es válida. Configúrela en settings/discord.yml → discord-webhook.");
-            return;
+        if (!isUrlValid(url)) {
+            log().warning("Módulo discord activo pero webhook-url no es válida. Configúrela en settings/discord.yml → discord-webhook (o use un webhook propio desde calendario).");
         }
+        // Siempre hay cola: permite envíos a un webhook propio aunque falte el del núcleo.
         executor = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<>(MAX_QUEUE), r -> {
             Thread t = new Thread(r, "LosPerris-Discord");
             t.setDaemon(true);
@@ -78,7 +78,16 @@ public final class DiscordWebhookModule extends AbstractModule {
     }
 
     private boolean isUrlValid() {
-        return url != null && url.startsWith("https://") && !url.contains("PEGAR_TU_URL");
+        return isUrlValid(url);
+    }
+
+    /** true si el módulo puede enviar (tiene cola; destino = núcleo o URL propia). */
+    public boolean canSend() {
+        return isEnabled() && executor != null;
+    }
+
+    public static boolean isUrlValid(String u) {
+        return u != null && u.startsWith("https://") && !u.contains("PEGAR_TU_URL") && !u.isBlank();
     }
 
     /** Aviso de hito. {@code content} ya sin colores. */
@@ -87,22 +96,45 @@ public final class DiscordWebhookModule extends AbstractModule {
     }
 
     public void send(String embedTitle, String content, String playerName) {
-        send(embedTitle, content, playerName, color);
+        send(embedTitle, content, playerName, color, null, null);
+    }
+
+    public void send(String embedTitle, String content, String playerName, String webhookUrl, String imageUrl) {
+        send(embedTitle, content, playerName, color, webhookUrl, imageUrl);
     }
 
     /** Aviso genérico (moderación...). playerName puede ser null. */
     public void sendNotice(String embedTitle, String content, String playerName) {
-        send(embedTitle, content, playerName, color);
+        send(embedTitle, content, playerName, color, null, null);
+    }
+
+    /**
+     * Aviso con webhook e imagen opcionales.
+     * {@code webhookUrl} vacío → el del núcleo; {@code imageUrl} → imagen grande del embed.
+     */
+    public void sendNotice(String embedTitle, String content, String playerName, String webhookUrl, String imageUrl) {
+        send(embedTitle, content, playerName, color, webhookUrl, imageUrl);
     }
 
     /** Alerta del servidor (sin jugador) con color propio (0xRRGGBB). */
     public void sendAlert(String embedTitle, String content, int alertColor) {
-        send(embedTitle, content, null, alertColor);
+        send(embedTitle, content, null, alertColor, null, null);
     }
 
-    private void send(String embedTitle, String content, String playerName, int embedColor) {
+    public void sendAlert(String embedTitle, String content, int alertColor, String webhookUrl, String imageUrl) {
+        send(embedTitle, content, null, alertColor, webhookUrl, imageUrl);
+    }
+
+    private void send(String embedTitle, String content, String playerName, int embedColor,
+                      String webhookUrl, String imageUrl) {
         ThreadPoolExecutor ex = executor;
         if (ex == null) return;
+
+        String target = webhookUrl != null && !webhookUrl.isBlank() ? webhookUrl.trim() : url;
+        if (!isUrlValid(target)) {
+            log().warning("Discord: no hay webhook válido para enviar (núcleo ni propio).");
+            return;
+        }
 
         JsonObject embed = new JsonObject();
         embed.addProperty("title", embedTitle);
@@ -123,6 +155,11 @@ public final class DiscordWebhookModule extends AbstractModule {
             author.addProperty("icon_url", head);
             embed.add("author", author);
         }
+        if (imageUrl != null && !imageUrl.isBlank()) {
+            JsonObject image = new JsonObject();
+            image.addProperty("url", imageUrl.trim());
+            embed.add("image", image);
+        }
         JsonArray embeds = new JsonArray();
         embeds.add(embed);
         JsonObject json = new JsonObject();
@@ -131,7 +168,6 @@ public final class DiscordWebhookModule extends AbstractModule {
         json.add("embeds", embeds);
 
         String body = GSON.toJson(json);
-        String target = url;
         plugin.debug().log(DebugLog.Category.GENERAL, "Enviando webhook: " + body);
         try {
             ex.execute(() -> post(target, body));

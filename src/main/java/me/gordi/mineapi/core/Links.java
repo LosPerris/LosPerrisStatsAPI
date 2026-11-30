@@ -1,14 +1,21 @@
 package me.gordi.mineapi.core;
 
 /**
- * Enlaces que el plugin muestra (config.yml, /lpa modules, registro). Cámbielos aquí y en ningún otro sitio:
- * las plantillas usan {@code {{DOCS_URL}}} y se rellenan con {@link #DOCS} al crear cada archivo.
- * Links shown by the plugin; change them here only.
+ * Enlaces canónicos del núcleo. Cámbielos solo aquí: plantillas ({@code {{DOCS_URL}}}),
+ * /lpa modules, README y agent de Discord usan estas constantes.
  */
 public final class Links {
 
-    /** Carpeta de documentación publicada (sin barra final): {@code <DOCS>/es/GUIA.md}, {@code <DOCS>/en/GUIDE.md}. */
-    public static final String DOCS = "https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs";
+    public static final String SITE = "https://losperris.site";
+
+    public static final String REPO = "https://github.com/LosPerris/LosPerrisStatsAPI";
+    public static final String DOCS = REPO + "/blob/main/docs";
+    public static final String RELEASES = REPO + "/releases/latest";
+
+    /** Addon oficial (misiones, portales, calendario…). */
+    public static final String EXTRAS_REPO = "https://github.com/LosPerris/LosPerrisExtras";
+    public static final String EXTRAS_DOCS = EXTRAS_REPO + "/blob/main/docs";
+    public static final String EXTRAS_RELEASES = EXTRAS_REPO + "/releases/latest";
 
     /** Marca de las plantillas que se sustituye por {@link #DOCS}. */
     public static final String DOCS_TOKEN = "{{DOCS_URL}}";
@@ -19,6 +26,12 @@ public final class Links {
     /** Guía en el idioma pedido (es o en), con ancla opcional (p. ej. {@code "web"}). */
     public static String guide(String lang, String anchor) {
         String base = DOCS + ("es".equals(lang) ? "/es/GUIA.md" : "/en/GUIDE.md");
+        return anchor == null || anchor.isEmpty() ? base : base + "#" + anchor;
+    }
+
+    /** Guía del addon LosPerrisExtras. */
+    public static String extrasGuide(String lang, String anchor) {
+        String base = EXTRAS_DOCS + ("es".equals(lang) ? "/es/GUIA.md" : "/en/GUIDE.md");
         return anchor == null || anchor.isEmpty() ? base : base + "#" + anchor;
     }
 

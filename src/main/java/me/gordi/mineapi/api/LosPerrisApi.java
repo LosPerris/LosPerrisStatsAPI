@@ -54,22 +54,41 @@ public final class LosPerrisApi {
     private final List<Owned<PlayerTag>> tags = new CopyOnWriteArrayList<>();
     private final List<Owned<BooleanSupplier>> eventModes = new CopyOnWriteArrayList<>();
     private final DiscordApi discord = new DiscordApi() {
+        private DiscordWebhookModule module() {
+            return plugin.modules() == null ? null : plugin.modules().get(DiscordWebhookModule.class);
+        }
         private DiscordWebhookModule hook() {
-            DiscordWebhookModule d = plugin.modules() == null ? null : plugin.modules().get(DiscordWebhookModule.class);
+            DiscordWebhookModule d = module();
             return d != null && d.problem() == null ? d : null;
         }
         public boolean available() { return hook() != null; }
+        public boolean canSend() {
+            DiscordWebhookModule d = module();
+            return d != null && d.canSend();
+        }
         public void notice(String title, String content, String player) {
             DiscordWebhookModule d = hook();
             if (d != null) d.sendNotice(title, content, player);
+        }
+        public void notice(String title, String content, String player, String webhookUrl, String imageUrl) {
+            DiscordWebhookModule d = module();
+            if (d != null) d.sendNotice(title, content, player, webhookUrl, imageUrl);
         }
         public void alert(String title, String content, int color) {
             DiscordWebhookModule d = hook();
             if (d != null) d.sendAlert(title, content, color);
         }
+        public void alert(String title, String content, int color, String webhookUrl, String imageUrl) {
+            DiscordWebhookModule d = module();
+            if (d != null) d.sendAlert(title, content, color, webhookUrl, imageUrl);
+        }
         public void send(String title, String content, String player) {
             DiscordWebhookModule d = hook();
             if (d != null) d.send(title, content, player);
+        }
+        public void send(String title, String content, String player, String webhookUrl, String imageUrl) {
+            DiscordWebhookModule d = module();
+            if (d != null) d.send(title, content, player, webhookUrl, imageUrl);
         }
     };
 

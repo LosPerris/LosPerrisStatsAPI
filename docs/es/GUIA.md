@@ -4,7 +4,7 @@ English: [GUIDE.md](../en/GUIDE.md)
 
 Esta guía le explica cómo poner en marcha el plugin y qué hace cada módulo. Para los detalles técnicos vea la [referencia de la API](API_REFERENCE.md) y las [variables](variables/README.md).
 
-> **Misiones, temporadas, títulos, eventos, rachas, tiempo activo, hologramas, moderación y alertas** ya no están en este plugin: están en el addon **LosPerrisExtras**. Con el addon instalado, sus comandos, módulos e interruptores se usan igual que los del núcleo (`/lpa`, `/lpa modules`, `config.yml`). Vea su [guía](https://github.com/LosPerris/LosPerrisExtras/blob/main/docs/es/GUIA.md).
+> **Misiones, temporadas, títulos, eventos, rachas, tiempo activo, hologramas, moderación, alertas, portales y calendario** están en el addon **[LosPerrisExtras](https://github.com/LosPerris/LosPerrisExtras)**. Con el addon instalado, sus comandos viven en `/lpa`. Guía: https://github.com/LosPerris/LosPerrisExtras/blob/main/docs/es/GUIA.md · Releases: https://github.com/LosPerris/LosPerrisExtras/releases/latest
 
 ## 1. Primeros 5 minutos
 

@@ -4,7 +4,7 @@ Español: [GUIA.md](../es/GUIA.md)
 
 This guide explains how to get the plugin running and what each module does. For technical details see the [API reference](API_REFERENCE.md) and the [variables](variables/README.md).
 
-> **Quests, seasons, titles, events, streaks, active playtime, holograms, moderation and alerts** are no longer in this plugin: they live in the **LosPerrisExtras** addon. With the addon installed, its commands, modules and switches work like the core ones (`/lpa`, `/lpa modules`, `config.yml`). See its [guide](https://github.com/LosPerris/LosPerrisExtras/blob/main/docs/en/GUIDE.md).
+> **Quests, seasons, titles, events, streaks, active playtime, holograms, moderation, alerts, portals and calendar** live in the **[LosPerrisExtras](https://github.com/LosPerris/LosPerrisExtras)** addon. Commands stay under `/lpa`. Guide: https://github.com/LosPerris/LosPerrisExtras/blob/main/docs/en/GUIDE.md · Releases: https://github.com/LosPerris/LosPerrisExtras/releases/latest
 
 ## 1. First 5 minutes
 

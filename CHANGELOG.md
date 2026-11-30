@@ -2,23 +2,18 @@
 
 Español: [REGISTRO_DE_CAMBIOS.md](REGISTRO_DE_CAMBIOS.md)
 
+## 1.6.1 — Discord webhook API for addons
+
+### Changes
+- `DiscordApi`: `canSend()`, `notice`/`alert`/`send` with optional custom webhook URL and embed image.
+- `discord-webhook` keeps a send queue even without a default URL (addons can use their own webhook).
+- Canonical links in `Links` (repo, docs, releases, site, Extras).
+
 ## 1.6.0 — Discord status panel
 
 ### Changes
-- Discord bot: `/panel` posts a configurable status embed (online bar, registered players, TPS, IP, version, uptime)
-  that auto-refreshes; buttons open ephemeral Online/Tops/Info embeds.
-- `panel.embed` and `custom-commands` in `settings/discord.yml`; improved `/stats` (player required), `/top` (`amount`),
-  `/online` and `/staff` embeds.
-- Removed built-in account linking (`/link`, `/unlink`, `/lpa discord link`). Old `link:` keys still load harmlessly;
-  `data/discord_links.json` is kept. Roles sync only with DiscordSRV.
-- Docs and links point to https://github.com/LosPerris/LosPerrisStatsAPI
-
-### Behavior changes
-- `/stats` without a player name no longer looks up a linked Discord account.
-- Slash set no longer includes `/link` / `/unlink`.
-
-### Automatic migration
-- Module merge adds `panel` / `custom-commands` keys. No `config-version` bump required.
+- Discord bot `/panel` status embed + ephemeral buttons; `custom-commands`; no built-in account linking.
+- Docs/links point to https://github.com/LosPerris/LosPerrisStatsAPI and LosPerrisExtras.
 
 ## 1.5.1 — evolution on the web profile
 

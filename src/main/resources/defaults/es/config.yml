@@ -153,7 +153,7 @@ backups:
 updates:
   # github, modrinth o spigot (vacío = no se comprueba)
   source: ""
-  # github: "usuario/repositorio" · modrinth: id o slug · spigot: id numérico
+  # github: "LosPerris/LosPerrisStatsAPI" · modrinth: id o slug · spigot: id numérico
   id: ""
   # Cada cuánto se comprueba (mínimo 1h)
   check-every: "12h"

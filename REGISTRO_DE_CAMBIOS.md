@@ -2,23 +2,18 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 1.6.1 — API Discord webhook para addons
+
+### Cambios
+- `DiscordApi`: `canSend()`, `notice`/`alert`/`send` con webhook e imagen opcionales.
+- `discord-webhook` mantiene cola aunque falte la URL por defecto (addons pueden usar la suya).
+- Enlaces canónicos en `Links` (repo, docs, releases, site, Extras).
+
 ## 1.6.0 — Panel de estado en Discord
 
 ### Cambios
-- Bot Discord: `/panel` publica un embed de estado configurable (barra online, registrados, TPS, IP, versión, uptime)
-  con auto-refresh; botones con embeds ephemeral (Online/Tops/Info).
-- `panel.embed` y `custom-commands` en `settings/discord.yml`; `/stats` (jugador obligatorio), `/top` (`amount`),
-  `/online` y `/staff` mejorados.
-- Eliminada la vinculación propia (`/link`, `/unlink`, `/lpa discord link`). Las claves `link:` antiguas no rompen;
-  `data/discord_links.json` se conserva. Roles solo con DiscordSRV.
-- Enlaces de docs: https://github.com/LosPerris/LosPerrisStatsAPI
-
-### Cambios de comportamiento
-- `/stats` sin nombre ya no usa cuenta vinculada.
-- Los slash ya no incluyen `/link` / `/unlink`.
-
-### Migración automática
-- El merge del módulo añade `panel` / `custom-commands`. No sube `config-version`.
+- Bot Discord `/panel` + botones ephemeral; `custom-commands`; sin vinculación propia.
+- Enlaces a https://github.com/LosPerris/LosPerrisStatsAPI y LosPerrisExtras.
 
 ## 1.5.1 — evolución en el perfil web
 

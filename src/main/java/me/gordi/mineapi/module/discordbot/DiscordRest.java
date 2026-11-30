@@ -40,7 +40,7 @@ public final class DiscordRest {
     public DiscordRest(String apiUrl, String token, String version) {
         this.base = apiUrl.endsWith("/") ? apiUrl.substring(0, apiUrl.length() - 1) : apiUrl;
         this.auth = "Bot " + token;
-        this.agent = "DiscordBot (https://github.com/LosPerris/LosPerrisStatsAPI, " + version + ")";
+        this.agent = "DiscordBot (" + me.gordi.mineapi.core.Links.REPO + ", " + version + ")";
         this.http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
     }
 

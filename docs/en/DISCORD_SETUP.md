@@ -3,7 +3,8 @@
 Module `discord-bot`: status panel (`/panel`), `/stats`, `/top`, `/online`, `/staff`, custom commands, chat bridge, and DiscordSRV roles.
 
 > [!NOTE]
-> Separate from `discord-webhook` (notices only). Both can run together. Docs: https://github.com/LosPerris/LosPerrisStatsAPI
+> Separate from `discord-webhook` (notices only). Both can run together.
+> Docs: https://github.com/LosPerris/LosPerrisStatsAPI/blob/main/docs · Addon: https://github.com/LosPerris/LosPerrisExtras
 
 ---
 
@@ -69,5 +70,5 @@ Up to 15 YAML slash commands (`reply`, `embed`, `options`, `action: stats|online
 Old configs still load: `link:` keys are ignored; `data/discord_links.json` is not deleted. After update, restart or `/lpa reload`; slash commands re-register on connect.
 
 ## 8. LosPerrisExtras addon
-Season/event/alert notices use the **webhook** (`DiscordApi`), not this bot. The active title can appear on `/stats` via `playerTag`.
-https://github.com/LosPerris/LosPerrisExtras
+Season/event/alert/calendar notices use the **webhook** (`DiscordApi`), not this bot. The active title can appear on `/stats` via `playerTag`.
+Repo: https://github.com/LosPerris/LosPerrisExtras · Guide: https://github.com/LosPerris/LosPerrisExtras/blob/main/docs/en/GUIDE.md
