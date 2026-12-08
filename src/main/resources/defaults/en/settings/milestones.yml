@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Milestones (settings/milestones.yml)
 # Messages, effects and rewards when a stat reaches a value.
 # Read only when modules.milestones: true in config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#milestones
+# Guide: {{DOCS_URL}}/en/modules/milestones.md
 
 # Seconds between checks of passive stats (e.g. play time)
 check-interval: 60

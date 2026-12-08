@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Consola web (settings/web-console.yml)
 # Consola en vivo en el dashboard para administradores.
 # Se lee solo si modules.web-console: true en config.yml. Aplicar cambios: /lpa reload
-# Guía: {{DOCS_URL}}/es/GUIA.md#web-console
+# Guía: {{DOCS_URL}}/es/modules/web-console.md
 
 # Líneas del registro que se guardan en memoria para quien abre la consola
 buffer-lines: 300

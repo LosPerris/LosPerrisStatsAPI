@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Database (settings/database.yml)
 # Where stats are stored: local files (default), MySQL or Supabase/PostgreSQL.
 # If the connection fails, local files are used until you fix it and run /lpa reload.
-# Guide: {{DOCS_URL}}/en/GUIDE.md#database
+# Guide: {{DOCS_URL}}/en/GUIDE.md
 
 # false = local files in data/ (nothing else needed)
 enabled: false

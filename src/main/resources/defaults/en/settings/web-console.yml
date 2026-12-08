@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Web console (settings/web-console.yml)
 # Live console in the dashboard for administrators.
 # Read only when modules.web-console: true in config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#web-console
+# Guide: {{DOCS_URL}}/en/modules/web-console.md
 
 # Log lines kept in memory for whoever opens the console
 buffer-lines: 300

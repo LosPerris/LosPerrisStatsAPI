@@ -146,7 +146,7 @@ commands:
       permissions: "&7 Permissions: &e{permission}"
       requires: "&7 Requires: &f{value}"
       dependencies: "&7 Depends on: &f{modules}"
-      guide: "&7 Guide: &f{url}/en/GUIDE.md#{module}"
+      guide: "&7 Guide: &f{url}/en/modules/{module}.md"
       enable-button: "&a[Enable]"
       disable-button: "&c[Disable]"
       toggle-hover: "&7Saves the change in config.yml and applies it now\n&8{command}"

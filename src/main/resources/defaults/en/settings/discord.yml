@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Discord (settings/discord.yml)
 # Two modules, one section each: discord-webhook (notices) and discord-bot (bot).
 # Each section is read only if its module is enabled in config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#discord-webhook
+# Guide: {{DOCS_URL}}/en/modules/discord-webhook.md
 
 # ┌─────────────────────────────────────────────────────────────────────
 # │ discord-webhook · Discord webhook
@@ -10,7 +10,7 @@
 # │ Permissions:  none
 # │ Variables:    {{DOCS_URL}}/en/variables/ (discord-webhook.md)
 # │ Enable:       config.yml → modules.discord-webhook: true  (or /lpa modules enable discord-webhook)
-# │ Guide:        {{DOCS_URL}}/en/GUIDE.md#discord-webhook
+# │ Guide:        {{DOCS_URL}}/en/modules/discord-webhook.md
 # │ This section is only read when the module is enabled.
 # └─────────────────────────────────────────────────────────────────────
 discord-webhook:
@@ -36,7 +36,7 @@ discord-webhook:
 # │ Permissions:  none
 # │ Variables:    {{DOCS_URL}}/en/variables/ (discord-bot.md)
 # │ Enable:       config.yml → modules.discord-bot: true  (or /lpa modules enable discord-bot)
-# │ Guide:        {{DOCS_URL}}/en/GUIDE.md#discord-bot
+# │ Guide:        {{DOCS_URL}}/en/modules/discord-bot.md
 # │ This section is only read when the module is enabled.
 # └─────────────────────────────────────────────────────────────────────
 discord-bot:

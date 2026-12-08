@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Discord (settings/discord.yml)
 # Dos módulos, cada uno en su sección: discord-webhook (avisos) y discord-bot (bot).
 # Cada sección se lee solo si su módulo está activo en config.yml. Aplicar cambios: /lpa reload
-# Guía: {{DOCS_URL}}/es/GUIA.md#discord-webhook
+# Guía: {{DOCS_URL}}/es/modules/discord-webhook.md
 
 # ┌─────────────────────────────────────────────────────────────────────
 # │ discord-webhook · Webhook de Discord
@@ -10,7 +10,7 @@
 # │ Permisos:     ninguno
 # │ Variables:    {{DOCS_URL}}/es/variables/ (discord-webhook.md)
 # │ Activar:      config.yml → modules.discord-webhook: true  (o /lpa modules enable discord-webhook)
-# │ Guía:         {{DOCS_URL}}/es/GUIA.md#discord-webhook
+# │ Guía:         {{DOCS_URL}}/es/modules/discord-webhook.md
 # │ Esta sección solo se lee si el módulo está activo.
 # └─────────────────────────────────────────────────────────────────────
 discord-webhook:
@@ -36,7 +36,7 @@ discord-webhook:
 # │ Permisos:     ninguno
 # │ Variables:    {{DOCS_URL}}/es/variables/ (discord-bot.md)
 # │ Activar:      config.yml → modules.discord-bot: true  (o /lpa modules enable discord-bot)
-# │ Guía:         {{DOCS_URL}}/es/GUIA.md#discord-bot
+# │ Guía:         {{DOCS_URL}}/es/modules/discord-bot.md
 # │ Esta sección solo se lee si el módulo está activo.
 # └─────────────────────────────────────────────────────────────────────
 discord-bot:

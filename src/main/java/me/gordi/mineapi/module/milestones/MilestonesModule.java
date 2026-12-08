@@ -109,19 +109,27 @@ public final class MilestonesModule extends AbstractModule implements Listener {
     // ------------------------------------------------------------------ caché por jugador
 
     private void loadAchieved(Player player) {
-        Map<String, Integer> map = plugin.data().read(player.getUniqueId(), json -> {
-            Map<String, Integer> m = new HashMap<>();
-            if (json != null && json.has("milestones") && json.get("milestones").isJsonObject()) {
-                for (Map.Entry<String, JsonElement> e : json.getAsJsonObject("milestones").entrySet()) {
-                    try {
-                        m.put(e.getKey(), e.getValue().getAsInt());
-                    } catch (Exception ignored) {
-                    }
-                }
-            }
-            return m;
-        });
+        Map<String, Integer> map = plugin.data().read(player.getUniqueId(), MilestonesModule::readAchieved);
         achieved.put(player.getUniqueId(), map == null ? new HashMap<>() : map);
+    }
+
+    /** Lee el mapa stat→umbral desde el JSON del jugador (también usado en tests). */
+    static Map<String, Integer> readAchieved(JsonObject json) {
+        Map<String, Integer> m = new HashMap<>();
+        if (json == null || !json.has("milestones") || !json.get("milestones").isJsonObject()) return m;
+        for (Map.Entry<String, JsonElement> e : json.getAsJsonObject("milestones").entrySet()) {
+            try {
+                m.put(e.getKey(), e.getValue().getAsInt());
+            } catch (RuntimeException ignored) {
+            }
+        }
+        return m;
+    }
+
+    /** true si ese umbral (o uno mayor) ya está marcado como conseguido. */
+    static boolean alreadyGot(Map<String, Integer> done, String stat, int threshold) {
+        Integer got = done.get(stat);
+        return got != null && got >= threshold;
     }
 
     private void forget(UUID uuid) {
@@ -160,13 +168,19 @@ public final class MilestonesModule extends AbstractModule implements Listener {
         NavigableMap<Integer, Milestone> list = cfg.byStat.get(stat);
         if (list == null) return;
         UUID uuid = player.getUniqueId();
+        // Sin datos listos no se premia: un mapa vacío aquí re-disparaba hitos ya persistidos (y Discord).
+        if (!plugin.data().isLoaded(uuid)) return;
         Map<String, Integer> seen = lastSeen.computeIfAbsent(uuid, k -> new HashMap<>());
         int previous = seen.getOrDefault(stat, value - 1); // primera vez en la sesión: solo el valor exacto
         if (value <= previous) {
             seen.put(stat, value);
             return;
         }
-        Map<String, Integer> done = achieved.computeIfAbsent(uuid, k -> new HashMap<>());
+        Map<String, Integer> done = achieved.get(uuid);
+        if (done == null) {
+            loadAchieved(player);
+            done = achieved.computeIfAbsent(uuid, k -> new HashMap<>());
+        }
         for (Milestone m : list.subMap(previous, false, value, true).values()) {
             Integer got = done.get(stat);
             if (got != null && got >= m.value()) continue;

@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Scoreboard (settings/scoreboard.yml)
 # Sidebar scoreboard with stats and tops.
 # Read only when modules.scoreboard: true in config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#scoreboard
+# Guide: {{DOCS_URL}}/en/modules/scoreboard.md
 
 # Available variables (full list in {{DOCS_URL}}/en/variables/scoreboard.md):
 #   %player_name% %kills% %deaths% %mob_kills% %time% %blocks_broken% %jumps% %distance_walked%

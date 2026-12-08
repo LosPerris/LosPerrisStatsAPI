@@ -105,9 +105,12 @@ class ConfigMigratorTest {
             assertEquals(ConfigMigrator.CURRENT_VERSION, main.getInt(ConfigMigrator.VERSION_KEY));
             Map<String, String> tpls = templates(lang);
             for (String f : tpls.keySet()) {
-                assertFalse(tpls.get(f).contains("modules/"), lang + "/" + f + ": aún nombra modules/");
-                assertFalse(tpls.get(f).contains("server_data"), lang + "/" + f + ": aún nombra server_data");
-                assertFalse(tpls.get(f).contains("docs/"), lang + "/" + f + ": la guía va por enlace, no por docs/");
+                String body = tpls.get(f);
+                // Carpeta antigua de ajustes (modules/*.yml), no las páginas docs/.../modules/<id>.md
+                assertFalse(body.contains("modules/") && !body.contains("/modules/"),
+                        lang + "/" + f + ": aún nombra la carpeta modules/ de ajustes");
+                assertFalse(body.contains("server_data"), lang + "/" + f + ": aún nombra server_data");
+                assertFalse(body.contains("docs/"), lang + "/" + f + ": la guía va por enlace, no por docs/");
             }
             ConfigLayout.Doc doc = ConfigLayout.parse(templateText(lang));
             ConfigLayout.Doc discord = ConfigLayout.parse(tpls.get(ConfigLayout.DISCORD));

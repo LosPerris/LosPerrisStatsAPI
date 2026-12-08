@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Página pública (settings/public-page.yml)
 # Página y API públicas de solo lectura, sin api-key.
 # Se lee solo si modules.public-page: true en config.yml. Aplicar cambios: /lpa reload
-# Guía: {{DOCS_URL}}/es/GUIA.md#public-page
+# Guía: {{DOCS_URL}}/es/modules/public-page.md
 
 # Título que se muestra en la página pública (vacío = nombre del plugin)
 title: ""

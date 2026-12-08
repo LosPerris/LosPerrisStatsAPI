@@ -2,6 +2,14 @@
 
 Español: [REGISTRO_DE_CAMBIOS.md](REGISTRO_DE_CAMBIOS.md)
 
+## 1.6.2 — milestones no longer re-award after reconnect
+
+### Fixes
+- Milestones could pay rewards and Discord again for an already unlocked threshold when `StatChangedEvent` / playtime checks ran before player data was loaded (empty in-memory `achieved` after quit). `check()` now waits until data is loaded and hydrates from JSON instead of starting from an empty map.
+
+### Docs
+- Guide split into per-module pages under `docs/{es,en}/modules/<id>.md` (what it does / does not), with short GUIA/GUIDE indexes. YAML headers link to those pages.
+
 ## 1.6.1 — Discord webhook API for addons
 
 ### Changes

@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Activity heatmap (settings/heatmap.yml)
 # Activity heatmap (day x hour) in the dashboard.
 # Read only when modules.heatmap: true in config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#heatmap
+# Guide: {{DOCS_URL}}/en/modules/heatmap.md
 
 # Weeks to average (1-52)
 weeks: 8

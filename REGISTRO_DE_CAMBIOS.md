@@ -2,6 +2,14 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 1.6.2 — hitos ya no se re-premian al reconectar
+
+### Correcciones
+- Los hitos podían volver a dar recompensa y Discord por un umbral ya desbloqueado si `StatChangedEvent` / el chequeo de tiempo jugado llegaban antes de cargar los datos (caché `achieved` vacía tras salir). `check()` espera a que los datos estén cargados e hidrata desde el JSON en lugar de empezar con un mapa vacío.
+
+### Docs
+- La guía se parte en páginas por módulo en `docs/{es,en}/modules/<id>.md` (qué sí / qué no hace), con GUIA/GUIDE cortos como índice. Las cabeceras YAML apuntan a esas páginas.
+
 ## 1.6.1 — API Discord webhook para addons
 
 ### Cambios

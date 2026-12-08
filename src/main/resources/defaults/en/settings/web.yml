@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Web (settings/web.yml)
 # HTTP API and web dashboard.
 # Read only when modules.web: true in config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#web
+# Guide: {{DOCS_URL}}/en/modules/web.md
 
 # Port the web API listens on (http://IP:Port)
 # See {{DOCS_URL}}/en/API_REFERENCE.md  for more information

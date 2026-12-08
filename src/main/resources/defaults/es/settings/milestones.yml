@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Hitos (settings/milestones.yml)
 # Mensajes, efectos y recompensas al llegar a un valor de una estadística.
 # Se lee solo si modules.milestones: true en config.yml. Aplicar cambios: /lpa reload
-# Guía: {{DOCS_URL}}/es/GUIA.md#milestones
+# Guía: {{DOCS_URL}}/es/modules/milestones.md
 
 # Intervalo en segundos para revisar estadísticas pasivas (ej. tiempo de juego)
 check-interval: 60

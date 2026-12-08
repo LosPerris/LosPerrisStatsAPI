@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Public page (settings/public-page.yml)
 # Read-only public page and API, no api-key needed.
 # Read only when modules.public-page: true in config.yml. Apply changes: /lpa reload
-# Guide: {{DOCS_URL}}/en/GUIDE.md#public-page
+# Guide: {{DOCS_URL}}/en/modules/public-page.md
 
 # Title shown on the public page (empty = plugin name)
 title: ""

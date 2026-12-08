@@ -1,7 +1,7 @@
 # LosPerrisStatsAPI · Base de datos (settings/database.yml)
 # Dónde se guardan las estadísticas: archivos locales (por defecto), MySQL o Supabase/PostgreSQL.
 # Si la conexión falla, se usan archivos locales hasta que lo corrija y ejecute /lpa reload.
-# Guía: {{DOCS_URL}}/es/GUIA.md#base-de-datos
+# Guía: {{DOCS_URL}}/es/GUIA.md
 
 # false = archivos locales en data/ (no necesita nada más)
 enabled: false
